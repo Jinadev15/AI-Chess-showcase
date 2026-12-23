@@ -24,11 +24,12 @@ games, or a credited opening text. When nothing passes, the page says that no re
 | Part | Content |
 |---|---|
 | Openings | 3,865 named lines in 113 opening families, each move with its reason and both sides' plans |
-| Middlegames | 130 lessons: open and closed positions, good and bad pieces, attacks, pawn plans, 32 pawn structures, tactics and mating patterns |
-| Endgames | 225 lessons. All 145 material types up to five pieces have exact answers; 80 larger ones use the engine |
+| Middlegames | 168 lessons in groups: open and closed positions, good and bad pieces, attacks, defence, exchanges, planning, pawn plans, pawn structures, tactics and mating patterns |
+| Endgames | 314 lessons: 89 methods and named positions such as Philidor, Lucena and Vančura, all 145 material types up to five pieces with exact answers, and 80 larger types that use the engine |
 | Every tab | Score bar, the best engine lines, a computer opponent at full strength, and moves kept as a tree of branches |
 | Any position | Why the best move is best, why the others are worse, what each side threatens |
 | Surprise moves | Risky moves that are hard to answer, the traps they set, and the correct reply |
+| Study | "Find the move" in the middlegame lessons, repeats after 1 to 60 days, a search box, and where each idea came up in the player's own games |
 | Training | Puzzles, an opening trainer and daily tasks, all built from the player's own finished games |
 
 It is made for study. It must never be used during a live game.
@@ -80,7 +81,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 | Checks | Result on 23 December 2026 |
 |---|---|
-| Teacher tests | 196 passed |
+| Teacher tests | 307 passed |
 | Board server checks | 20 passed |
 | Stored sentences about the board, read back by a separate checker | 11,607 checked, 0 false |
 
@@ -94,6 +95,7 @@ wrong in close positions.
 - Puzzles, broadcast games and opening names: [Lichess](https://lichess.org)
 - Opening texts, also visible in two screenshots: [Chess Opening Theory](https://en.wikibooks.org/wiki/Chess_Opening_Theory), Wikibooks contributors, CC BY-SA 4.0, shortened
 - Pawn structures: [ChessPawnStructures](https://github.com/NSStudent/ChessPawnStructures), MIT
+- Endgame theory and exact results for six and seven pieces: [Wikipedia](https://en.wikipedia.org/wiki/Chess_endgame) and the [Lichess tablebase](https://tablebase.lichess.ovh)
 - Endgame positions: [chessendgametraining](https://github.com/supertorpe/chessendgametraining), GPL-3.0
 - Knight shape: [Chess Set](https://polyhaven.com/a/chess_set), Poly Haven, CC0
 - Colour data: [sanzo-wada](https://github.com/dblodorn/sanzo-wada), MIT
