@@ -24,8 +24,9 @@ games, or a credited opening text. When nothing passes, the page says that no re
 | Part | Content |
 |---|---|
 | Openings | 3,865 named lines in 113 opening families, each move with its reason and both sides' plans |
-| Middlegames | 92 lessons: 32 pawn structures, plans, tactics and mating patterns |
+| Middlegames | 130 lessons: open and closed positions, good and bad pieces, attacks, pawn plans, 32 pawn structures, tactics and mating patterns |
 | Endgames | 225 lessons. All 145 material types up to five pieces have exact answers; 80 larger ones use the engine |
+| Every tab | Score bar, the best engine lines, a computer opponent at full strength, and moves kept as a tree of branches |
 | Any position | Why the best move is best, why the others are worse, what each side threatens |
 | Surprise moves | Risky moves that are hard to answer, the traps they set, and the correct reply |
 | Training | Puzzles, an opening trainer and daily tasks, all built from the player's own finished games |
@@ -38,11 +39,11 @@ It is made for study. It must never be used during a live game.
 
 ![Openings in groups](screenshots/openings-light.jpg)
 
-**Move by move.** Every move of a line has its reason.
+**Move by move.** A line starts from move one, gives a reason for each move, and says when its own position is reached.
 
-![A lesson](screenshots/lesson-dark.jpg)
+![A lesson](screenshots/lesson-light.jpg)
 
-**Honest gaps.** 54 of 7,982 opening moves have no proven reason, and each one is marked.
+**Honest gaps.** 88 of 7,982 opening moves have no proven reason, and each one is marked.
 
 ![A move without a reason](screenshots/no-reason-dark.jpg)
 
@@ -79,11 +80,13 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 | Checks | Result on 23 December 2026 |
 |---|---|
-| Teacher tests | 173 passed |
-| Board server checks | 21 passed |
+| Teacher tests | 196 passed |
+| Board server checks | 20 passed |
+| Stored sentences about the board, read back by a separate checker | 11,607 checked, 0 false |
 
-**Known limit:** "wins a pawn" can be wrong in close positions where the pawn comes back later.
-One check failed this way in 1 of 7 repeated runs.
+**Known limit:** some general signs, such as "more pressure on the king", have no strict definition, so the
+separate checker cannot judge them. Claims about won material depend on the engine's line and can still be
+wrong in close positions.
 
 ## Credits
 
