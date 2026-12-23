@@ -27,9 +27,10 @@ games, or a credited opening text. When nothing passes, the page says that no re
 | Middlegames | 168 lessons in groups: open and closed positions, good and bad pieces, attacks, defence, exchanges, planning, pawn plans, pawn structures, tactics and mating patterns |
 | Endgames | 314 lessons: 89 methods and named positions such as Philidor, Lucena and Vančura, all 145 material types up to five pieces with exact answers, and 80 larger types that use the engine |
 | Every tab | Score bar, the best engine lines, a computer opponent at full strength, and moves kept as a tree of branches |
+| Keyboard | The whole board works without a mouse, and a screen reader hears every move |
 | Any position | Why the best move is best, why the others are worse, what each side threatens |
 | Surprise moves | Risky moves that are hard to answer, the traps they set, and the correct reply |
-| Hard quizzes | 13,866 questions on 7,609 positions, for every lesson that has a hard one. Only one move is good, or clearly the fastest, and a strong network does not see it at first glance. No hints and no engine until it is found, then the question why. A completed lesson gets a dark title |
+| Hard quizzes | 13,705 questions on 7,492 positions, for every lesson that has a hard one. Only one move is good, or clearly the fastest, and a strong network does not see it at first glance. No hints and no engine until it is found, then the question why. A completed lesson gets a dark title |
 | Study | Repeats after 1 to 60 days, a search box, and where each idea came up in the player's own games |
 | Training | Puzzles, an opening trainer and daily tasks, all built from the player's own finished games |
 
@@ -45,9 +46,17 @@ It is made for study. It must never be used during a live game.
 
 ![A lesson](screenshots/lesson-light.jpg)
 
-**Honest gaps.** 88 of 7,982 opening moves have no proven reason, and each one is marked.
+**Honest gaps.** 178 of 7,982 opening moves have no proven reason, and each one is marked.
 
 ![A move without a reason](screenshots/no-reason-dark.jpg)
+
+**Hard quizzes.** One position, one task, and the engine is off until the move is found.
+
+![A quiz](screenshots/quiz-dark.jpg)
+
+**Middlegame ideas.** What to look for, how to use it, and positions from strong games.
+
+![A middlegame lesson](screenshots/middlegame-light.jpg)
 
 **Exact endgames.** Known techniques, example positions and practice.
 
@@ -80,11 +89,11 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 ## Testing
 
-| Checks | Result on 23 December 2026 |
+| Checks | Result on 24 December 2026 |
 |---|---|
-| Teacher tests | 340 passed |
+| Teacher tests | 365 passed |
 | Board server checks | 20 passed |
-| Stored sentences about the board, read back by a separate checker | 11,607 checked, 0 false |
+| Stored sentences about the board, read back by a separate checker | 11,578 checked, 0 false |
 
 **Known limit:** some general signs, such as "more pressure on the king", have no strict definition, so the
 separate checker cannot judge them. Claims about won material depend on the engine's line and can still be
