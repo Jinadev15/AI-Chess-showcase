@@ -29,7 +29,8 @@ games, or a credited opening text. When nothing passes, the page says that no re
 | Every tab | Score bar, the best engine lines, a computer opponent at full strength, and moves kept as a tree of branches |
 | Any position | Why the best move is best, why the others are worse, what each side threatens |
 | Surprise moves | Risky moves that are hard to answer, the traps they set, and the correct reply |
-| Study | "Find the move" in the middlegame lessons, repeats after 1 to 60 days, a search box, and where each idea came up in the player's own games |
+| Hard quizzes | 13,866 questions on 7,609 positions, for every lesson that has a hard one. Only one move is good, or clearly the fastest, and a strong network does not see it at first glance. No hints and no engine until it is found, then the question why. A completed lesson gets a dark title |
+| Study | Repeats after 1 to 60 days, a search box, and where each idea came up in the player's own games |
 | Training | Puzzles, an opening trainer and daily tasks, all built from the player's own finished games |
 
 It is made for study. It must never be used during a live game.
@@ -81,7 +82,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 | Checks | Result on 23 December 2026 |
 |---|---|
-| Teacher tests | 307 passed |
+| Teacher tests | 340 passed |
 | Board server checks | 20 passed |
 | Stored sentences about the board, read back by a separate checker | 11,607 checked, 0 false |
 
