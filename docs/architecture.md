@@ -6,25 +6,42 @@
 2. **Proof before words.** Every sentence needs a check that passed.
 3. **Gaps are shown.** A missing reason is marked, never filled with a guess.
 
-## From a move to a reason
+## The reasoning system
+
+It answers three questions about any move: why this move, why not another, and what happens after it.
+No sentence comes from a fixed text about the position. Each one repeats an experiment that worked.
 
 ```mermaid
 flowchart TD
-    m["A move"] --> e["Engine line for this move<br/>and for the best move"]
-    e --> f["Compare the board before, after<br/>and along both lines"]
-    f --> t["Tactics proven in the line"]
-    f --> s["Pawn structure and its plans"]
-    f --> g["Material followed past the end of the line"]
-    t --> r{"Anything concrete?"}
-    s --> r
-    g --> r
-    r -->|yes| ok["Show the reason and how it was proven"]
-    r -->|no| no["Show that no reason was found"]
+    m["A move in a position"] --> w["Two neural networks<br/>what does each side want?"]
+    w --> x["Experiments with Stockfish<br/>a free move, the plan at once,<br/>the reply that spoils it"]
+    m --> e["Exact tables,<br/>up to five pieces"]
+    x --> d["Asked again, deeper.<br/>What does not hold is dropped"]
+    d --> j["A trained model puts the<br/>most telling fact first"]
+    j --> l["The lesson"]
+    e --> l
+    w --> g["The position is played on<br/>many times, after the move<br/>and after its rival"]
+    g --> l
+    l --> q["Did you understand this?"]
 ```
+
+1. **Experiments.** What would this side play with a free move? What if the plan is played at once,
+   and which reply spoils it? Does the move take that reply away? Only what works becomes a sentence,
+   and the lines that prove it can be played through on the board.
+2. **A second look.** Every claim is asked again with a deeper search. A claim that does not hold is dropped.
+3. **The choice.** Many proven facts are true at once. A small model, trained on what strong players
+   wrote about their moves, puts the most telling one first. It chooses among proven facts and never makes one.
+4. **Other answers.** Each natural reply is played out. If a move offers something, this shows why it cannot be taken.
+5. **The long run.** A small network plays the position on many times, after the move and after its
+   rival. A difference counts only when two separate halves of the games both show it.
+6. **Endgames.** With five pieces or fewer the lesson is exact: who would be glad to pass, which move
+   is the only one, and why the natural move throws the result away.
+
+When nothing passes, the page says that no reason was found.
 
 ## Lessons
 
-Opening lessons are worked out once: 7,982 different moves, each with an engine look, plus a
+Opening lessons are worked out once: 8,192 different moves, each with an engine look, plus a
 longer second look for moves without a reason. Endgame results are counted from exact tables.
 Middlegame lessons take their example positions from strong master games.
 

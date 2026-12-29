@@ -15,38 +15,51 @@ fluent reasons, but often false ones. A player without a coach is left with a nu
 
 ## The approach
 
-AI-Chess runs fully on one computer and uses no language model. It writes a reason only when a
-check has passed: a fact on the board, an engine line, an exact endgame table, a count of master
-games, or a credited opening text. When nothing passes, the page says that no reason was found.
+AI-Chess runs fully on one computer and uses no language model. For every move it answers three
+questions: why this move, why not another, and what happens after it. It finds the answers by
+experiment. What would this side play with a free move? What if the plan is played at once, and which
+reply spoils it? What if the opponent takes the pawn? A sentence is written only when its experiment
+worked, and the lines that prove it can be played through on the board. When nothing works, the page
+says that no reason was found.
+
+How this works is described in [docs/architecture.md](docs/architecture.md).
 
 ## What it teaches
 
 | Part | Content |
 |---|---|
-| Openings | 3,865 named lines in 113 opening families, each move with its reason and both sides' plans |
+| Openings | 3,865 named lines in 113 opening families, as one tree: why the last move was played, where the names change, how the game can go on, and the player's own results there |
 | Middlegames | 168 lessons in groups: open and closed positions, good and bad pieces, attacks, defence, exchanges, planning, pawn plans, pawn structures, tactics and mating patterns |
 | Endgames | 314 lessons: 89 methods and named positions such as Philidor, Lucena and Vančura, all 145 material types up to five pieces with exact answers, and 80 larger types that use the engine |
 | Every tab | Score bar, the best engine lines, a computer opponent at full strength, and moves kept as a tree of branches |
 | Keyboard | The whole board works without a mouse, and a screen reader hears every move |
-| Any position | Why the best move is best, why the others are worse, what each side threatens |
+| Any position | One main idea first, then its proof on the board, the purpose of each next move, what follows if the opponent answers differently, why the natural alternatives are worse, and what will be different a few moves later |
+| Understanding | After a lesson one question: did you understand this? Ideas that were hard start with a slow replay |
 | Surprise moves | Risky moves that are hard to answer, the traps they set, and the correct reply |
 | Hard quizzes | 13,705 questions on 7,492 positions, for every lesson that has a hard one. Only one move is good, or clearly the fastest, and a strong network does not see it at first glance. No hints and no engine until it is found, then the question why. A completed lesson gets a dark title |
 | Study | Repeats after 1 to 60 days, a search box, and where each idea came up in the player's own games |
+| Own games | New games arrive from chess.com by themselves while the app is open, and the openings the player uses most come first |
+| Draws | Repetition, the fifty-move rule and positions nobody can win end the game on every board |
 | Training | Puzzles, an opening trainer and daily tasks, all built from the player's own finished games |
 
 It is made for study. It must never be used during a live game.
 
 ## Screenshots
 
-**Lessons in groups.** The Sicilian is one title with 400 lines inside.
+**What happens later.** The position is played on many times after the move and after its rival. Only clear
+differences are shown, and each one can be seen on the board.
 
-![Openings in groups](screenshots/openings-light.jpg)
+![What will be different a few moves later](screenshots/later-light.jpg)
+
+**Openings as a tree.** Each position shows its idea, its place among the names, and the next moves to choose from.
+
+![The Najdorf Variation in the opening tree](screenshots/openings-light.jpg)
 
 **Move by move.** A line starts from move one, gives a reason for each move, and says when its own position is reached.
 
 ![A lesson](screenshots/lesson-light.jpg)
 
-**Honest gaps.** 178 of 7,982 opening moves have no proven reason, and each one is marked.
+**Honest gaps.** Of 8,192 opening moves, 24 have no reason at all, and the page says so instead of inventing one.
 
 ![A move without a reason](screenshots/no-reason-dark.jpg)
 
@@ -67,7 +80,7 @@ It is made for study. It must never be used during a live game.
 ```mermaid
 flowchart LR
     ui["Browser page"] --> srv["Local server<br/>(Python)"]
-    srv --> why["Reasons<br/>board facts, tactics, structures"]
+    srv --> why["Reasoning system<br/>experiments, choice, lesson"]
     srv --> les["Lessons<br/>openings, middlegames, endgames"]
     srv --> tr["Training<br/>puzzles, openings, weaknesses"]
     why --> eng["Stockfish 19 and Lc0"]
@@ -82,22 +95,25 @@ More detail: [docs/architecture.md](docs/architecture.md)
 | Area | Used |
 |---|---|
 | Language | Python 3.14, plain JavaScript, HTML and CSS |
-| Engines | Stockfish 19, Lc0 0.32.1 with the BT4 network on the graphics card |
+| Engines | Stockfish 19, Lc0 0.32.1 with the BT4 network on the graphics card, and a small Lc0 network that plays positions on |
 | Data | 2.19 million master games, the Lichess puzzle set, Syzygy tables up to five pieces, all in local files |
-| Machine learning | A small model that estimates how people really reply, tested on games it has not seen |
+| Machine learning | An own model that puts the most telling proven fact first, trained on what strong players wrote about their moves; a second one estimates how people really reply. Both are tested on games they have not seen |
 | Art | Pieces and boards modelled in Blender; colours from Sanzo Wada's combinations 321 and 243 |
 
 ## Testing
 
-| Checks | Result on 24 December 2026 |
+| Checks | Result |
 |---|---|
-| Teacher tests | 365 passed |
-| Board server checks | 20 passed |
-| Stored sentences about the board, read back by a separate checker | 11,578 checked, 0 false |
+| Teacher tests | 414 passed on 29 December 2026 |
+| Board server checks | 20 passed on 29 December 2026 |
+| All 8,192 opening lessons, read back by a separate checker | 111,381 statements on 29 December 2026, 0 false |
+| Main ideas asked again with a much deeper search | 141 of 146 held completely (96.6%) |
+| Lessons that share an idea with what a strong player wrote, on 500 unseen moves | 58%, against 48% for the old fixed reasons |
+| The expert's idea named first, on 804 unseen moves | 51%, against 38% for a fixed rule |
 
 **Known limit:** some general signs, such as "more pressure on the king", have no strict definition, so the
-separate checker cannot judge them. Claims about won material depend on the engine's line and can still be
-wrong in close positions.
+separate checker cannot judge them. A true reason is not always the one a strong player would name first.
+Claims about won material depend on the engine's line and can still be wrong in close positions.
 
 ## Credits
 
