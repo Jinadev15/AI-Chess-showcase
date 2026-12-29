@@ -59,9 +59,9 @@ differences are shown, and each one can be seen on the board.
 
 ![A lesson](screenshots/lesson-light.jpg)
 
-**Honest gaps.** Of 8,192 opening moves, 24 have no reason at all, and the page says so instead of inventing one.
+**Honest gaps.** For 62 of 8,192 opening moves no single reason could be proven. The page tells what the move does on the board. For a weak move it shows what the better move does instead; for a good one it says that no single reason was found.
 
-![A move without a reason](screenshots/no-reason-dark.jpg)
+![A move without one clear reason](screenshots/no-reason-dark.jpg)
 
 **Hard quizzes.** One position, one task, and the engine is off until the move is found.
 
@@ -104,12 +104,13 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 | Checks | Result |
 |---|---|
-| Teacher tests | 414 passed on 29 December 2026 |
-| Board server checks | 20 passed on 29 December 2026 |
-| All 8,192 opening lessons, read back by a separate checker | 111,381 statements on 29 December 2026, 0 false |
-| Main ideas asked again with a much deeper search | 141 of 146 held completely (96.6%) |
-| Lessons that share an idea with what a strong player wrote, on 500 unseen moves | 58%, against 48% for the old fixed reasons |
-| The expert's idea named first, on 804 unseen moves | 51%, against 38% for a fixed rule |
+| Teacher tests | 426 passed on 29 December 2026, before a last wording change to six lessons |
+| Board server checks | 20 passed on 29 December 2026, before the new kinds of reasons were added |
+| All 8,192 opening lessons, read back by a separate checker | 112,330 statements on 29 December 2026, 0 false |
+| Main ideas asked again with a much deeper search | 91 of 94 held completely (96.8%) |
+| Lessons that share an idea with what a strong player wrote, on 500 unseen moves | 61%, against 48% for the old fixed reasons |
+| First reason fits what a strong player wrote, on 733 unseen moves | 42% (comments about other moves: 27%) |
+| One of the first three reasons fits, on the same moves | 63% (comments about other moves: 44%) |
 
 **Known limit:** some general signs, such as "more pressure on the king", have no strict definition, so the
 separate checker cannot judge them. A true reason is not always the one a strong player would name first.

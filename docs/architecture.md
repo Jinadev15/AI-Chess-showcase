@@ -37,7 +37,7 @@ flowchart TD
 6. **Endgames.** With five pieces or fewer the lesson is exact: who would be glad to pass, which move
    is the only one, and why the natural move throws the result away.
 
-When nothing passes, the page says that no reason was found.
+When nothing passes, the page says what the move does on the board. For a weak move it shows what the better move does instead; for a good one it says that no single reason was found.
 
 ## Lessons
 
