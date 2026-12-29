@@ -107,7 +107,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 | Teacher tests | 441 passed on 29 December 2026 |
 | Board server checks | 20 passed on 29 December 2026 |
 | All 8,192 opening lessons, read back by a separate checker | 112,244 statements on 29 December 2026, 0 false |
-| Tactical puzzles whose main sentence names the point of the move | 93 of 96 |
+| Tactical puzzles whose main sentence names the theme of the puzzle | 88 of 96, against 74 before the last fix, which was made with these same puzzles |
 | Main ideas asked again with a much deeper search | 91 of 94 held completely (96.8%) |
 | Lessons that share an idea with what a strong player wrote, on 500 unseen moves | 61%, against 48% for the old fixed reasons |
 | First reason fits what a strong player wrote, on 733 unseen moves | 42% (comments about other moves: 27%) |
